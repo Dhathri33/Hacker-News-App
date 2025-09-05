@@ -11,10 +11,17 @@ class NewsViewModel {
     
     var newsList: [NewsDetails] = []
     
-    init() {
-        newsList = NewsDetails.sampleData()
+    var networkManager = NetworkManager.shared
+    
+    init()  {  }
+    
+    func getDataFromServer(closure: @escaping (() -> Void)) {
+        networkManager.getData(from: Server.endPoint.rawValue) { [weak self] fetchedList in
+                self?.newsList = fetchedList?.hits ?? []
+                closure()
+        }
     }
-
+    
     func getNumberOfRows() -> Int {
         return newsList.count
     }

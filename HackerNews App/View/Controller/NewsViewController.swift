@@ -21,6 +21,15 @@ class NewsViewController: UIViewController {
         super.viewDidLoad()
         setupDelegates()
         setupUI()
+        
+        newsViewModel.getDataFromServer {
+            // you need to reload the data
+            DispatchQueue.main.async {
+                print("Data is fetched from server and reloaded")
+                self.tableView.reloadData()
+            }
+        }
+
     }
 }
 

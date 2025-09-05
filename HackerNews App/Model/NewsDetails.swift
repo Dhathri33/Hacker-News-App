@@ -5,7 +5,11 @@
 //  Created by Dhathri Bathini on 9/4/25.
 //
 
-struct NewsDetails {
+struct NewsList: Codable {
+    var hits: [NewsDetails]?
+}
+
+struct NewsDetails: Codable {
     let id: String?
     let title: String?
     let num_comments: Int?
