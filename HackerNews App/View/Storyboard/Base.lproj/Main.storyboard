@@ -42,7 +42,7 @@
         <!--Details View Controller-->
         <scene sceneID="LhZ-q3-mGr">
             <objects>
-                <viewController storyboardIdentifier="DetailsViewController" id="LBz-bS-PW3" customClass="DetailsViewController" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="DetailsViewController" id="LBz-bS-PW3" customClass="DetailsViewController" customModule="HackerNews_App" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="njV-2e-YVu">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>

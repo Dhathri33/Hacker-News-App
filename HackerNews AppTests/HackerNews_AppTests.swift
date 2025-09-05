@@ -9,28 +9,81 @@ import XCTest
 @testable import HackerNews_App
 
 final class HackerNews_AppTests: XCTestCase {
-
+    
+    var objDetailsViewModel: DetailsViewModel!
+    var objNewsViewModel: NewsViewModel!
+    var objUserDetailsViewModel: UserDetailsViewModel!
+    
     override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
+        objDetailsViewModel = DetailsViewModel(news: NewsDetails(id: "1", title: "Show HN: Draw a fish and watch it swim with the others", num_comments: 211, points: 813, url: "https://www.google.com", author: "hallak", created_at: "4 days ago"))
+        objNewsViewModel = NewsViewModel()
+        objUserDetailsViewModel = UserDetailsViewModel()
     }
 
     override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
+        objDetailsViewModel = nil
+        objNewsViewModel = nil
+        objUserDetailsViewModel = nil
     }
-
-    func testExample() throws {
-        // This is an example of a functional test case.
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
-        // Any test you write for XCTest can be annotated as throws and async.
-        // Mark your test throws to produce an unexpected failure when your test encounters an uncaught error.
-        // Mark your test async to allow awaiting for asynchronous code to complete. Check the results with assertions afterwards.
+    
+    func testGetTitle() {
+        XCTAssertEqual(objDetailsViewModel.getTitle(), "Show HN: Draw a fish and watch it swim with the others")
     }
-
-    func testPerformanceExample() throws {
-        // This is an example of a performance test case.
-        self.measure {
-            // Put the code you want to measure the time of here.
-        }
+    
+    func testGetAuthor() {
+        XCTAssertEqual(objDetailsViewModel.getAuthor(), "hallak")
     }
-
+    
+    func testGetCreatedAt() {
+        XCTAssertEqual(objDetailsViewModel.getCreatedAt(), "4 days ago")
+    }
+    
+    func testGetPoints(){
+        XCTAssertEqual(objDetailsViewModel.getPoints(), "813")
+    }
+    
+    func testGetCommentsCount(){
+        XCTAssertEqual(objDetailsViewModel.getCommentsCount(), "211")
+    }
+    
+    // NewsViewModel
+    
+    func testGetNumberOfRows(){
+        XCTAssertEqual(objNewsViewModel.getNumberOfRows(), 6)
+    }
+    
+    func testGetNewsTitle(){
+        XCTAssertEqual(objNewsViewModel.getNews(Row: 0).title, "Show HN: Draw a fish and watch it swim with the others")
+    }
+    
+    func testGetNewsAuthor(){
+        XCTAssertEqual(objNewsViewModel.getNews(Row: 0).author, "hallak")
+    }
+    
+    func testGetRowHeight(){
+        XCTAssertEqual(objNewsViewModel.getRowHeight(), 130)
+    }
+    
+    // UserDetailsViewModel
+    
+    func testValidateIfUserExists(){
+        XCTAssertEqual(objUserDetailsViewModel.validateValueifPresent("hallak"),true)
+    }
+    
+    func testCheckLoginCredentials(){
+        XCTAssertEqual(objUserDetailsViewModel.checkLoginCredentials(email: "hallak@gmail.com", password: "123456"),false)
+    }
+    
+    func testValidateFormat(){
+        XCTAssertEqual(objUserDetailsViewModel.validateFormat( "hallak@gmail.com"),true)
+    }
+    
+    func testValidateLength(){
+        XCTAssertEqual(objUserDetailsViewModel.validateLength( "hallak"),false)
+    }
+    
+    func testValidateUser(){
+        XCTAssertEqual(objUserDetailsViewModel.validateUser("Dhathri@gmail.com","123456"),false)
+        XCTAssertEqual(objUserDetailsViewModel.validateUser("Dhathri@gmail.com","Dhathrii"), true)
+    }
 }

@@ -47,7 +47,9 @@ extension NewsViewController: UITableViewDelegate{
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        navigateToNextDetailsScreen()
+        let selected = newsViewModel.getNews(Row: indexPath.row)
+        let detailsVC = DetailsViewController(news: selected)
+        navigationController?.pushViewController(detailsVC, animated: true)
     }
 }
 
@@ -82,11 +84,5 @@ extension NewsViewController {
     func setupDelegates() {
         tableView.dataSource = self
         tableView.delegate = self
-    }
-    
-    func navigateToNextDetailsScreen() {
-        /*let storyboard = UIStoryboard(name: "Main", bundle: nil)
-        let nextVC = storyboard.instantiateViewController(withIdentifier: "DetailsViewController") as! DetailsViewController
-        navigationController?.pushViewController(nextVC, animated: true)*/
     }
 }
