@@ -52,7 +52,7 @@ extension DetailsViewController {
         stack.axis = .vertical
         stack.spacing = 12
         stack.translatesAutoresizingMaskIntoConstraints = false
-
+        
         view.addSubview(stack)
         NSLayoutConstraint.activate([
             stack.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 24),
@@ -70,4 +70,5 @@ extension DetailsViewController {
         metaLabel.text?.append("\n\n\n")
         metaLabel.text?.append("Here comes more information about the article...")
     }
+    
 }

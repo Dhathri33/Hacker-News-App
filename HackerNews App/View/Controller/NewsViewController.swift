@@ -81,6 +81,9 @@ extension NewsViewController {
         vStack.spacing = 20
         vStack.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(vStack)
+        
+        self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "< Go Back", style: .plain, target: self, action: #selector(handleGoBack))
+        
         NSLayoutConstraint.activate([
             vStack.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 24),
             vStack.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -24),
@@ -88,6 +91,10 @@ extension NewsViewController {
             tableView.heightAnchor.constraint(equalToConstant: 680),
             tableView.widthAnchor.constraint(equalToConstant: 393)
         ])
+    }
+    
+    @objc func handleGoBack() {
+        self.navigationController?.popViewController(animated: true)
     }
     
     func setupDelegates() {

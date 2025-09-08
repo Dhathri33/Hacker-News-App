@@ -188,7 +188,7 @@ extension LoginViewController {
         loginButton.contentHorizontalAlignment = .center
         loginButton.titleLabel?.textAlignment = .center
         loginButton.addTarget(self, action: #selector(loginAction), for: .touchUpInside)
-        
+                
         let leftLine  = UIView()
         let rightLine = UIView()
         [leftLine, rightLine].forEach { line in
@@ -249,4 +249,5 @@ extension LoginViewController {
             leftLine.widthAnchor.constraint(equalTo: rightLine.widthAnchor)
         ])
     }
+
 }
